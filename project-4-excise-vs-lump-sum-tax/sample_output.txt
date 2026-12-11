@@ -1,0 +1,145 @@
+=== Planning ===
+Excise tax feasibility threshold: alpha >= R/W = 0.10 (base case alpha = 0.3333 is above it)
+Analytic root of g(B) (no-tax tangency condition): B* = 6.6667
+Analytic root of h(t) (government's tax-rate problem): t* = 0.4286
+Saved planning_tangency_residual.png and planning_government_revenue_residual.png
+
+=== Part 1: a root of f ===
++--------+-----------+------------------+--------------+--------+
+|  x_0   | Converged |      Status      |     Root     | Iters  |
++--------+-----------+------------------+--------------+--------+
+|    2.0 |      True |        converged |     3.397121 |      6 |
++--------+-----------+------------------+--------------+--------+
+Saved part1_root_of_f.png
+
+=== Part 1: critical points of f (roots of f') ===
++--------+------------------+-----------------+------------+------------------+
+|  x_0   |      Status      | x* (root of f') |  f''(x*)   |  Classification  |
++--------+------------------+-----------------+------------+------------------+
+|    3.0 |        converged |        4.875295 |    -6.7903 |    local maximum |
+|    4.4 |        converged |        4.875295 |    -6.7903 |    local maximum |
+|    5.8 |        converged |        4.875295 |    -6.7903 |    local maximum |
+|    7.2 |        converged |        7.134289 |     6.7861 |    local minimum |
+|    8.6 |        converged |        7.134289 |     6.7861 |    local minimum |
+|   10.0 |        converged |        7.134289 |     6.7861 |    local minimum |
++--------+------------------+-----------------+------------+------------------+
+Saved part1_critical_points.png
+
+=== Part 2: the consumer's problem, no tax ===
++-----------------------+------------+------------+---------------+--------+
+|        Method         |     B*     |     A*     | Budget spent  | Iters  |
++-----------------------+------------+------------+---------------+--------+
+|        Newton-Raphson |   6.666667 |   6.666667 |      $20.0000 |      6 |
+|  Closed form (theory) |   6.666667 |   6.666667 |      $20.0000 |      0 |
++-----------------------+------------+------------+---------------+--------+
+Known-answer check vs. closed form: max gap = 8.88e-16 (PASS)
+Saved part2_consumer_optimum.png
+
+=== Part 3: the lump-sum tax (income W - R, prices unchanged) ===
++-----------------------+------------+------------+-------------+-----------------+--------+
+|        Method         |     B*     |     A*     |  U(B*,A*)   | Worth @ true P  | Iters  |
++-----------------------+------------+------------+-------------+-----------------+--------+
+|        Newton-Raphson |   6.000000 |   6.000000 |    6.000000 |        $18.0000 |      6 |
+|  Closed form (theory) |   6.000000 |   6.000000 |    6.000000 |        $18.0000 |      0 |
++-----------------------+------------+------------+-------------+-----------------+--------+
+Known-answer check vs. closed form: max gap = 8.88e-16 (PASS)
+Utility change from the lump-sum tax vs. no tax: -0.6667 (lower utility, as expected -- income fell and nothing else did)
+Saved part3_lump_sum_tax.png
+
+=== Part 4: the excise tax (nested Newton-Raphson) ===
++-----------------------+------------+------------+------------+-------------+------------+-----------------+--------+
+|        Method         |     t*     |     B*     |     A*     |  U(B*,A*)   |  Revenue   | Worth @ true P  | Iters  |
++-----------------------+------------+------------+------------+-------------+------------+-----------------+--------+
+|        Newton-Raphson |   0.428571 |   4.666667 |   6.666667 |    5.919360 |    $2.0000 |        $18.0000 |      5 |
+|  Closed form (theory) |   0.428571 |   4.666667 |   6.666667 |    5.919360 |    $2.0000 |        $18.0000 |      0 |
++-----------------------+------------+------------+------------+-------------+------------+-----------------+--------+
+Known-answer check vs. closed form: max gap = 8.88e-16 (PASS)
+
+=== Compare Part 3 (lump-sum) vs. Part 4 (excise): same $2 raised ===
++----------------+------------+------------+------------+-------------+-----------+-----------------+
+|     Regime     |     t*     |     B*     |     A*     |  U(B*,A*)   |  Raised   | Worth @ true P  |
++----------------+------------+------------+------------+-------------+-----------+-----------------+
+|   Lump-sum tax |        n/a |   6.000000 |   6.000000 |    6.000000 |   $2.0000 |        $18.0000 |
+|     Excise tax |   0.428571 |   4.666667 |   6.666667 |    5.919360 |   $2.0000 |        $18.0000 |
++----------------+------------+------------+------------+-------------+-----------+-----------------+
+Lump-sum tax leaves more utility, despite both bundles being worth exactly the same $18.00 at true prices.
+Saved part4_excise_tax.png
+
+=== Part 5: sweeping alpha ===
++----------+--------------------+------------+------------+-------------+------------+
+|  alpha   |       Status       |     t*     |  U(lump)   |  U(excise)  |    Gap     |
++----------+--------------------+------------+------------+-------------+------------+
+|   0.0500 |        left_domain |        n/a |   7.639764 |         n/a |        n/a |
+|   0.1000 |      zero_division |        n/a |   6.968893 |         n/a |        n/a |
+|   0.1200 |          converged |   5.000000 |   6.776612 |    6.072842 |   0.703770 |
+|   0.1500 |          converged |   2.000000 |   6.543601 |    6.166036 |   0.377564 |
+|   0.2000 |          converged |   1.000000 |   6.267964 |    6.062866 |   0.205098 |
+|   0.2500 |          converged |   0.666667 |   6.099314 |    5.964530 |   0.134783 |
+|   0.3333 |          converged |   0.428571 |   6.000000 |    5.919360 |   0.080640 |
+|   0.5000 |          converged |   0.250000 |   6.363961 |    6.324555 |   0.039406 |
+|   0.7500 |          converged |   0.153846 |   8.625732 |    8.608798 |   0.016934 |
+|   0.9000 |          converged |   0.125000 |  12.133547 |   12.125733 |   0.007814 |
++----------+--------------------+------------+------------+-------------+------------+
+  alpha = 0.0500 (left_domain): alpha*W - R < 0: revenue(t) has a ceiling below R for every t, so the starting guess came out negative
+  alpha = 0.1000 (zero_division): alpha*W - R = 0: revenue(t) approaches R only as t -> infinity (the closed-form starting guess divides by zero)
+  alpha = 0.1200: t* is Higher than base case, consumer is Hurt more than base case
+  alpha = 0.1500: t* is Higher than base case, consumer is Hurt more than base case
+  alpha = 0.2000: t* is Higher than base case, consumer is Hurt more than base case
+  alpha = 0.2500: t* is Higher than base case, consumer is Hurt more than base case
+  alpha = 0.5000: t* is Lower than base case, consumer is Hurt less than base case
+  alpha = 0.7500: t* is Lower than base case, consumer is Hurt less than base case
+  alpha = 0.9000: t* is Lower than base case, consumer is Hurt less than base case
+Saved part5_alpha_sweep.png
+
+=== Part 6: U(B, A) = B^2 + A^2, no tax ===
++-----------------------+------------+------------+-------------+--------+
+|        Method         |     B*     |     A*     |  U(B*,A*)   | Iters  |
++-----------------------+------------+------------+-------------+--------+
+|        Newton-Raphson |   4.000000 |   8.000000 |   80.000000 |      6 |
+|  Closed form (theory) |   4.000000 |   8.000000 |   80.000000 |      0 |
++-----------------------+------------+------------+-------------+--------+
+Known-answer check vs. closed form: max gap = 0.00e+00 (PASS)
+Saved part6_consumer_optimum.png
+
+=== Part 6: U(B, A) = B^2 + A^2, lump-sum tax ===
++-----------------------+------------+------------+-------------+-----------------+--------+
+|        Method         |     B*     |     A*     |  U(B*,A*)   | Worth @ true P  | Iters  |
++-----------------------+------------+------------+-------------+-----------------+--------+
+|        Newton-Raphson |   3.600000 |   7.200000 |   64.800000 |        $18.0000 |      6 |
+|  Closed form (theory) |   3.600000 |   7.200000 |   64.800000 |        $18.0000 |      0 |
++-----------------------+------------+------------+-------------+-----------------+--------+
+Known-answer check vs. closed form: max gap = 4.44e-16 (PASS)
+
+=== Part 6: U(B, A) = B^2 + A^2, excise tax (nested Newton-Raphson) ===
++-----------------------+------------+------------+------------+-------------+------------+-----------------+--------+
+|        Method         |     t*     |     B*     |     A*     |  U(B*,A*)   |  Revenue   | Worth @ true P  | Iters  |
++-----------------------+------------+------------+------------+-------------+------------+-----------------+--------+
+|        Newton-Raphson |   0.423361 |   4.724100 |   6.637950 |   66.379501 |    $2.0000 |        $18.0000 |      4 |
+|  Closed form (theory) |   0.423361 |   4.724100 |   6.637950 |   66.379501 |    $2.0000 |        $18.0000 |      0 |
++-----------------------+------------+------------+------------+-------------+------------+-----------------+--------+
+Known-answer check vs. closed form: max gap = 5.55e-17 (PASS)
+Excise tax leaves more utility under U = B^2 + A^2 -- opposite of the Cobb-Douglas result -- IF the tangency condition's bundle is actually what a utility-maximizing consumer chooses. The grid search below checks that assumption.
+Saved part6_tax_comparison.png
+
+=== Part 6: true optimum via grid search, U = B^2 + A^2 ===
++----------------+--------------+-------------+-----------+-----------+-------------+
+|      Case      | Tangency B*  | Tangency U  |  True B*  |  True A*  |   True U    |
++----------------+--------------+-------------+-----------+-----------+-------------+
+|         No tax |       4.0000 |     80.0000 |   20.0000 |    0.0000 |    400.0000 |
+|   Lump-sum tax |       3.6000 |     64.8000 |   18.0000 |    0.0000 |    324.0000 |
+|     Excise tax |       4.7241 |     66.3795 |   14.0512 |    0.0000 |    197.4376 |
++----------------+--------------+-------------+-----------+-----------+-------------+
+  No tax: the tangency condition understated utility by 320.0000 -- the true optimum is a corner bundle, (20.000, 0.000)
+  Lump-sum tax: the tangency condition understated utility by 259.2000 -- the true optimum is a corner bundle, (18.000, 0.000)
+  Excise tax: the tangency condition understated utility by 131.0581 -- the true optimum is a corner bundle, (14.051, 0.000)
+
+=== Part 6: the Part 4 comparison, redone at the TRUE optimum ===
++----------------+------------+------------+-------------+------------+-----------------+
+|     Regime     |     B*     |     A*     |  U(B*,A*)   |   Raised   | Worth @ true P  |
++----------------+------------+------------+-------------+------------+-----------------+
+|   Lump-sum tax |    18.0000 |     0.0000 |    324.0000 |    $2.0000 |        $18.0000 |
+|     Excise tax |    14.0512 |     0.0000 |    197.4376 |    $5.9488 |        $14.0512 |
++----------------+------------+------------+-------------+------------+-----------------+
+The excise tax was calibrated (Part 4's method) to raise exactly $2.00, assuming the consumer would respond via the tangency condition. A truly utility-maximizing consumer at that same rate buys B* = 14.0512 instead -- actually collecting $5.9488, not $2.00.
+Lump-sum tax leaves more utility at the true optimum -- the OPPOSITE of what the tangency condition claimed above (Excise).
+Saved part6_true_optimum.png

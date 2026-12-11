@@ -1,0 +1,140 @@
+
+======================================================================
+SETUP CHECK: do the inequality measures give known answers?
+======================================================================
+  Test economy (1,000 agents)       Gini  Expected   Top-10 share  Expected
+  Everyone has 100                 0.000         0           1.0%        1%
+  One agent has everything         0.999        ~1         100.0%      100%
+  PASSED (with 1,000 agents the maximum Gini is 999/1000 = 0.999)
+
+======================================================================
+STEP 1: one round of trading with 4 agents
+======================================================================
+  Agent                  0       1       2       3     Total
+  Before               100     100     100     100       400
+  After                 90     110      90     110       400
+  PASSED: total wealth did not change
+
+======================================================================
+STEP 2: one economy of 1,000 agents over 20,000 rounds
+======================================================================
+  Inequality over time (Gini: 0 = equal, 1 = one person has it all)
+       Round      Gini    Top-10 share
+       1,000     0.806           14.8%
+       5,000     0.951           38.0%
+      10,000     0.974           57.2%
+      20,000     0.985           73.5%
+
+  At the end (round 20,000), everyone having started with 100:
+    Richest agent holds             15.2% of all wealth (15,244 units)
+    Median agent has                1.645 x 10^-20 units
+    Agents with less than 1 unit    92.3%
+    Total wealth                    100,000 units (started at 100,000) -- PASSED, conserved
+
+  Step 0 prediction vs. simulation
+                     Predicted    Round 10,000    Round 20,000
+  Gini                    0.95           0.974           0.985
+  Top-10 share             90%           57.2%           73.5%
+
+  Plots saved: step2_inequality_path.png, step2_wealth_histograms.png
+
+======================================================================
+STEP 3A: 30 independent economies, 5,000 rounds each
+======================================================================
+  Mean Gini                   0.9485
+  Standard error              0.0004
+  95% interval for the mean   [0.9477, 0.9494]
+  Lowest / highest Gini       0.9446 / 0.9535
+  Mean wealth per economy     100 in all 30 -- PASSED, E[w] = 100
+
+  Plots saved: step3_gini_sampling.png, step3_lln_convergence.png
+
+======================================================================
+STEP 3A (cont.): do the 95% intervals capture the true mean?
+======================================================================
+  20 samples of 30 economies each (600 new economies, 5,000 rounds)
+  True mean Gini (grand mean of all 600): 0.9487
+
+    Sample   Mean Gini            95% interval   Captures?
+         1      0.9489        [0.9479, 0.9498]         yes
+         2      0.9485        [0.9475, 0.9495]         yes
+         3      0.9485        [0.9477, 0.9494]         yes
+         4      0.9485        [0.9477, 0.9493]         yes
+         5      0.9486        [0.9478, 0.9493]         yes
+         6      0.9484        [0.9473, 0.9496]         yes
+         7      0.9489        [0.9482, 0.9496]         yes
+         8      0.9487        [0.9480, 0.9495]         yes
+         9      0.9495        [0.9487, 0.9502]         yes
+        10      0.9485        [0.9477, 0.9492]         yes
+        11      0.9496        [0.9490, 0.9502]          NO
+        12      0.9491        [0.9483, 0.9498]         yes
+        13      0.9487        [0.9478, 0.9497]         yes
+        14      0.9486        [0.9477, 0.9495]         yes
+        15      0.9482        [0.9473, 0.9490]         yes
+        16      0.9489        [0.9480, 0.9498]         yes
+        17      0.9484        [0.9476, 0.9493]         yes
+        18      0.9481        [0.9472, 0.9489]         yes
+        19      0.9496        [0.9485, 0.9507]         yes
+        20      0.9487        [0.9479, 0.9494]         yes
+
+  19 of 20 intervals capture the true mean (95%; about 95% expected)
+
+  Plot saved: step3_gini_ci_coverage.png
+
+======================================================================
+STEP 3B: rounds until the ten richest hold 50% of all wealth
+======================================================================
+  30 economies, cap 10,000 rounds, tolerance 1e-09
+  Converged                   30 of 30
+  Hit the cap                 0 of 30
+
+  Median                      8,060 rounds
+  Minimum                     6,855 rounds
+  Maximum                     9,400 rounds
+  Mean                        8,077 rounds
+
+  Plot saved: step3_time_to_half.png
+
+======================================================================
+STEP 4: a flat wealth tax, 30 economies x 10,000 rounds per rate
+======================================================================
+  Tax rate τ   Mean Gini       SE          95% interval   Top-10 share   Gini < 0.5?
+           0      0.9727   0.0003      [0.9722, 0.9733]          55.5%            no
+       0.001      0.6134   0.0010      [0.6113, 0.6155]           8.7%            no
+       0.002      0.5103   0.0011      [0.5081, 0.5125]           5.9%            no
+       0.005      0.3831   0.0010      [0.3811, 0.3851]           3.9%           yes
+        0.01      0.2975   0.0008      [0.2958, 0.2992]           2.9%           yes
+        0.02      0.2236   0.0007      [0.2221, 0.2250]           2.3%           yes
+        0.05      0.1487   0.0005      [0.1476, 0.1497]           1.8%           yes
+
+  Smallest τ on the grid with mean Gini < 0.5       0.005
+  Smallest τ on the grid with the whole CI < 0.5    0.005
+  Interpolated threshold τ* (mean Gini = 0.5)       0.0022
+  Range from the 95% interval band                  [0.0022, 0.0023]
+
+  Plots saved: step4_tax_sampling.png, step4_gini_convergence.png, step4_gini_vs_tax.png
+
+======================================================================
+STEP 5: a progressive tax, 30 economies x 10,000 rounds
+======================================================================
+  Brackets (whole wealth taxed at the bracket's rate, pot split equally):
+    w < 100: 0%    100 <= w < 200: 1%    w >= 200: 3%
+
+  Redistribution per round (mean of 30 economies, 95% interval)
+    Gross collected (effective rate)        0.6925%  [0.6923%, 0.6927%]   = 693 of 100,000 units
+    Net shifted from payers to receivers    0.3750%  [0.3749%, 0.3751%]   = 375 units
+    Net shifted, matched flat tax           0.1733%  [0.1733%, 0.1734%]   = 173 units
+  Matched flat tax rate: τ = 0.0069
+
+  Policy                  Collected  Net shifted          Mean Gini [95% CI]       Top-10 share [95% CI]
+  No tax (Step 4)            0.000%       0.000%     0.9727 [0.9722, 0.9733]     55.54% [54.63%, 56.44%]
+  Progressive tax            0.693%       0.375%     0.2334 [0.2322, 0.2347]        2.07% [2.06%, 2.08%]
+  Flat tax, matched τ        0.693%       0.173%     0.3408 [0.3388, 0.3428]        3.40% [3.33%, 3.46%]
+
+  Progressive minus matched flat: Welch two-sample t-tests
+  H0: the two taxes give the same mean; H1: the means differ (two-sided)
+  Measure           Difference              95% interval        t     df     p-value   Significant?
+  Gini                 -0.1073        [-0.1097, -0.1050]    -92.8   48.8    1.66e-56   yes (p < 0.05)
+  Top-10 share      -1.3254 pp     [-1.3874, -1.2634] pp    -43.6   31.5    1.02e-29   yes (p < 0.05)
+
+  Plots saved: step5_tax_sampling.png, step5_gini_convergence.png, step5_difference_histograms.png

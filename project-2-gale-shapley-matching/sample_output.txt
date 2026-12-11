@@ -1,0 +1,19 @@
+=== Mean/median rank achieved (0 = best possible partner) ===
+Men,   proposing:  mean=4.040  median=3.0  top5%=68.0  top10%=93.0
+Men,   receiving:  mean=21.200  median=15.0  top5%=20.0  top10%=41.0
+Women, proposing:  mean=4.010  median=3.0  top5%=66.0  top10%=93.0
+Women, receiving:  mean=19.610  median=16.0  top5%=22.0  top10%=39.0
+
+=== Proposer advantage (receiving mean - proposing mean; positive = proposing helps) ===
+Men's average rank improvement from proposing:   17.160
+Women's average rank improvement from proposing: 15.600
+
+=== Statistical significance (paired by couple: proposer rank vs. matched receiver rank) ===
+Men propose, women receive -- mean diff (men - women)=-15.570  paired t-test: t=-8.320, p=4.926e-13; Wilcoxon: W=368.5, p=7.918e-13
+Women propose, men receive -- mean diff (women - men)=-17.190  paired t-test: t=-8.322, p=4.875e-13; Wilcoxon: W=242.0, p=3.834e-14
+
+Saved rank_difference_distribution.png
+
+=== Individual rank shift (proposing rank - receiving rank; negative = gained) ===
+Men who did no worse proposing:   100/100 (76 strictly better)
+Women who did no worse proposing: 100/100 (76 strictly better)
