@@ -129,18 +129,6 @@ CLASS Market:
 ## Case 6 Results
 ![Case 6 Plot](case6.png)
 
-# AI Interaction
-
-Once I planned out the Agent, Consumer, Product, and Monopoly_Market classes and their respective attributes and methods, I was able to have AI implement them in python. I also wanted a separate Market class that would hold onto a set of Consumer and Producer agents to essentially simulate the market clearing mechanisms. I also asked AI to add a class that would throw a MarketClearingError exception if any algorithm failed to converge. I made sure to tell AI that the Market class and MarketClearingError classes are separate from the parent-child structure I created with the Agent, Consumer, Product, and Monopoly_Market classes. This set up the blueprint for how I defined the agents in the following cases. 
-
-I then gave Claude Code the verbal explanation, as well as pseudocode for the searching and adaptive searching algorithms for how to solve for the price in a competitive equilibrium. I focused on the economics, while AI turned the computational problem into python code. Before moving onto case 2, I examined the code for case 1 and made sure the results made sense. I also asked Claude to create a bar chart showing how many iterations each of the different convegence criterion took to terminate the program. I also asked it to create a graph of total surplus as a function of quantity, because I knew that in a competititve equilibrium, total surplus should be maximized at the equilibrium quantity. I told Claude what I wanted my axes to say, the colors I wanted curves to be, the shading of consumer, producer surplus, and DWL on the market graphs. I also told it to draw dashed lines from the equilibrium point to the price and quantity axes. All the AI did was turn these directions into python code. 
-
-I then told Claude for case 2 to remove 20 sellers and repeat the plotting procedures and it did it successfully. The same procedure was applied for case 3. When I reached case 4 where the firms merged, I explained to the AI agent to use the Monopoly_Market class, because we are now dealing with a monopoly. I told AI to ensure that we take the minimum of all individual opportunity costs and that we calculate the total budget as the consolidated firms new budget. I defined the profit equation and told it to search for the price on the demand curve that maximizes these profits. To prove that profit was maximized, I asked Claude to make me a plot of profit as a function of quantity, similar to the directions I gave it for the total surplus as a function of quantity graph in cases 1-3.
-
-For case 5, I multiplied the firms budget by 10 and asked AI to generate the same output with this richer firm. For case 6, I explained how, through the property of inheritance, the Monopoly_Market class inherits all the methods that a Producer has, we can utilize the price searching methods on a monopoly firm, esentially stripping the firm away from its price-setting power, which allows us to determine the competitive benchmark. I asked AI to implement this competitive benchmark by taking advantage of inheritance and the class structure I had provided earlier.
-
-Finally, after looking over all of the code and output to make sure it makes sense and isn't redundant, I gave AI the 5 verification checks (plus an additional verification check of my own), what I would expect a passing result to look like, and asked it to implement them in project3_verify.py. I made it clear to ensure that the comments, before the verification code was run, were clear to demonstrate what the code is doing. I also looked at the verification code myself to make sure it made sense.
-
 # Reflection
 
 ## Case 2 Reflection

@@ -3,14 +3,7 @@
 When two sides of a market have to be paired up — applicants and jobs, students and schools, doctors and hospitals — an algorithm decides who ends up with whom. Gale-Shapley’s deferred acceptance is the standard answer, and it comes with a guarantee: the result is stable, meaning no two people would both rather abandon their assignment for each other.
 However, Stability tells you the matching won’t fall apart. It does not tell you whether the outcome is fair, who it favors, or — when there aren’t enough positions to go around — who gets left out.
 
-In this module, you will pick one of the two projects to work on, and each of them will ask you to confront something the algorithm cannot decide for you.
-
-**Choose one Option:**
-Pick Option 1 or Option 2. They are comparable in size and difficulty, and both are graded on the same scale.
-
-You are welcome to do both — some of you will want to, and the code from one carries over to the other almost entirely. If you submit both, you are graded on whichever option you did better on. The second one carries no risk to your grade.
-
-**I chose to do Option 1**
+This project answers Option 1 of the assignment:
 
 - **The scenario:** 100 people on each side, balanced
 - **Preferences:** Everyone have a strict preference
@@ -215,18 +208,6 @@ FUNCTION VerifyStability(matching, proposer_prefs, receiver_prefs):
     RETURN blocking_pairs
 END FUNCTION
 ```
-
-## AI Interaction
-
-I first told Claude to read the context of the problem I am trying to solve. I provided my plan of implementing the Gale Shapley algorithm using psuedocode and defined being "better off." The code ran perfectly and did evaluate that when men proposed, they were better off than women, and when women proposed, they were better off than men.
-
-However, I wanted to know if these differences were statistically significant. I then asked Claude to use statistical tests such as the t-test and the Signed-Rank test to evaluate the claim that whoever proposes gets the better outcome. I used both the parametric and non-parametric versions of comparing means because I defined "better off" using a ranking system, where the higher up a partner is on a proposer's preferences (lower number), the better. I also used Claude to generate a histogram to evaluate whether the distribution of mean differences is approximately normal. This validates whether we should use the t-test or the Wilcoxon Signed-Rank Test.
-
-I then noticed that everytime I open my `project2.py` in VS Code, my working directory was reset and the code wouldn't run. I used Claude to explicitly reference the folder that the dataset was located in, this way my code would run anytime (line 21).
-
-To verify that my code produced in `project2.py` was producing the correct results, I used Claude to write code for the consistency, completeness, stability, and no-harm checks. I defined the problem, the expected result, and how I wanted to implement the verification. Then AI wrote code to test it, and all tests passed.
-
-Finally, the text that I wrote in `project2_journey.md` is entirely my own, but I used AI to assist with formatting the different subsections.
 
 ## Reflection
 
