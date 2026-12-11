@@ -11,6 +11,17 @@ Six computational economics projects from ECON 380 (Computational Methods for Ec
 | 5 | [Save More, Get Richer?](project-5-solow-growth-saving-rate) | Does a higher saving rate make a country better off? | Solow growth model, golden rule, transition dynamics |
 | 6 | [Fair Trades, Unfair World?](project-6-yard-sale-wealth-inequality) | Where does wealth end up when every trade is fair? | Yard-sale model, Monte Carlo, Gini, confidence intervals, wealth taxes |
 
+## How I used AI
+
+I used Claude as a coding partner on these projects, and I kept the economics and the judgment calls for myself. The pattern was the same in every project:
+
+- **Plan first, by hand.** Before any code was written, I derived the equations, wrote the pseudocode, and committed to predictions.
+- **Build one step at a time.** I had Claude implement one part at a time from my plan. When it tried to jump ahead, such as checking corner solutions in Project 4 or building past Step 1 in Project 6, I stopped it until the earlier step checked out.
+- **Verify everything.** Each project has a separate `_verify.py` script with checks I designed against known theoretical results. When outputs didn't match my predictions, I traced why. In Project 5, for example, the cause turned out to be rounding in my hand calculations.
+- **Catch mistakes in both directions.** Claude caught an algebra error in my Project 4 derivation, and I caught design problems in its code, such as reseeding the random number generator inside a loop.
+
+Each project's `journey.md` has an **AI Interaction** section that describes exactly what I delegated and how I checked it.
+
 ## Running the code
 
 ```bash

@@ -488,6 +488,12 @@ k* = ( s·A / (n + δ) ) ^ ( 1 / (1 − α) )
 1 / (1 − α) = 1/(1-1) = 1/0
 We can't divide by 0, so this entire expression is undefined.
 
+### AI-Interaction
+
+I used Claude less in this project compared to previous projects. Before writing any code, I did the Planning of all parts and verifications myself. This included the pseudocode for the recurrence loop with the saving-rate switch, the Newton-Raphson setup for g(k) came from project 4 and was modified, and the Part 3 predictions for k*, y*, i* and c* at every saving rate. I then gave Claude the journey and had it implement Planning and Parts 1–6 in project5.py. When the code printed the Part 3 table next to my predictions, most of them didn't match, and I asked Claude why. It traced the misses to me rounding during intermediate calculations for my predictions.
+
+Most of my back-and-forth with Claude was about how I wanted the plots to look. For the Part 4 phase diagram, the iteration path was hard to see, and I tried zooming in on the crossing, and a magnifier. I then decided that the graph was sloppy and it was better to just leave it as it originally was. I settled on starting the axes at k_0 = 1 and ending them just past k*. I had it put the two Part 5 growth-rate panels on the same scales and zoom both to the first 100 years, so they could be compared side by side. I also asked for the extra Part 4 plots I described in my journey (saving vs. break-even investment, c* as the gap between f(k*) and (n + δ)·k*, and a plot showing the Golden Rule maximum), and for the α = 1 phase diagram and Solow diagram in Part 6. I also had it copy the tables the code produced into my journey file. For the Verification section, I wrote the test, expected values, and pass/fail conditions for the checks myself, and had Claude implement them in project5_verify.py self-contained.
+
 ### Reflection
 
 1. Is the advisor right? Answer for income and for consumption separately, with the numbers from Part 3. Where exactly is he right, and where is he wrong?
